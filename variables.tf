@@ -53,6 +53,7 @@ variable "security" {
     second_detector = optional(string)
     web_origins     = optional(set(string))
     dlp             = optional(map(string))
+    read_images     = optional(bool)
   })
   default     = null
   description = "The security settings of the tenant. What is left out stays as it is in the console."
@@ -60,9 +61,9 @@ variable "security" {
   validation {
     condition = alltrue([
       for kind in keys(try(var.security.dlp, null) == null ? {} : var.security.dlp) :
-      contains(["payment_card", "iban", "private_key", "api_key", "jwt", "email", "phone"], kind)
+      contains(["payment_card", "iban", "private_key", "api_key", "jwt", "email", "phone", "person_name", "postal_address"], kind)
     ])
-    error_message = "The kinds of data in dlp are payment_card, iban, private_key, api_key, jwt, email and phone."
+    error_message = "The kinds of data in dlp are payment_card, iban, private_key, api_key, jwt, email, phone, person_name and postal_address."
   }
 }
 

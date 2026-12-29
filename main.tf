@@ -60,6 +60,7 @@ resource "authzero_security_settings" "this" {
   second_detector = var.security.second_detector
   web_origins     = var.security.web_origins
   dlp             = var.security.dlp
+  read_images     = var.security.read_images
 }
 
 resource "authzero_domain" "this" {

@@ -5,7 +5,7 @@ Sets up the sign-in of a product in one tenant of AuthZero: the application, its
 ```hcl
 module "saas" {
   source  = "authzerodotdev/saas/authzero"
-  version = "~> 0.1"
+  version = "~> 0.2"
   tenant  = "production"
 
   application = {
@@ -35,7 +35,7 @@ It needs Terraform 1.11 or OpenTofu 1.11, or a later one. It uses only public re
 | `api` | The API. Its tokens always speak for a customer, unless `requires_organization` is `false`. Set `mcp_server` if it is an MCP server |
 | `permissions` | `namespace:action` and a description |
 | `roles` | Names of roles, each with permissions from `permissions` |
-| `security` | `attack_mode`, `bot_protection`, `second_detector`, `web_origins` and `dlp`. What is left out stays as it is in the console |
+| `security` | `attack_mode`, `bot_protection`, `second_detector`, `web_origins`, `dlp` and `read_images`. What is left out stays as it is in the console |
 | `domain` | `name`, and `stage`: `added`, `verified` or `used` |
 | `domain_records_created` | Anything that is known only after the DNS records exist. The domain is verified after it |
 | `customers` | The customers by their short name, each with an optional `sso` |

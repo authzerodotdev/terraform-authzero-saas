@@ -3,7 +3,8 @@ terraform {
 
   required_providers {
     authzero = {
-      source = "authzerodotdev/authzero"
+      source  = "authzerodotdev/authzero"
+      version = ">= 0.2.0"
     }
   }
 }
