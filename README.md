@@ -1,3 +1,5 @@
+<a href="https://authzero.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/authzerodotdev/authzerodotdev/main/logo-light.png"><img src="https://raw.githubusercontent.com/authzerodotdev/authzerodotdev/main/logo-dark.png" alt="AuthZero" width="228"></picture></a>
+
 # Starter module for a product with business customers
 
 Sets up the sign-in of a product in one tenant of AuthZero: the application, its API, permissions and roles, the security settings, an own domain, and one organization with single sign-on for each customer.
@@ -5,7 +7,7 @@ Sets up the sign-in of a product in one tenant of AuthZero: the application, its
 ```hcl
 module "saas" {
   source  = "authzerodotdev/saas/authzero"
-  version = "~> 0.2"
+  version = "~> 0.3"
   tenant  = "production"
 
   application = {
