@@ -21,10 +21,10 @@ variable "client_secrets" {
 }
 
 module "saas" {
-  source = "../.."
-  tenant = "production"
+  source      = "../.."
+  application = "production"
 
-  application = {
+  client = {
     name          = "Orders"
     redirect_uris = ["https://app.example.com/callback"]
   }

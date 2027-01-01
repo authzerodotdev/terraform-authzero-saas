@@ -1,11 +1,11 @@
 output "client_id" {
-  value       = one(authzero_application.this[*].client_id)
-  description = "The client ID of the application."
+  value       = one(authzero_client.this[*].client_id)
+  description = "The client ID of the client."
 }
 
 output "issuer" {
-  value       = one(authzero_tenant_address.this[*].issuer)
-  description = "The issuer in the tokens, after the tenant has moved to its own domain."
+  value       = one(authzero_application_address.this[*].issuer)
+  description = "The issuer in the tokens, after the application has moved to its own domain."
 }
 
 output "domain_records" {
@@ -18,16 +18,16 @@ output "domain_records" {
 
 output "customers" {
   value = {
-    for name, organization in authzero_organization.this : name => {
-      organization_id = organization.id
-      connection_id   = try(authzero_sso_connection.this[name].id, null)
-      redirect_uri    = try(authzero_sso_connection.this[name].redirect_uri, null)
-      entity_id       = try(authzero_sso_connection.this[name].entity_id, null)
+    for name, tenant in authzero_tenant.this : name => {
+      tenant_id     = tenant.id
+      connection_id = try(authzero_sso_connection.this[name].id, null)
+      redirect_uri  = try(authzero_sso_connection.this[name].redirect_uri, null)
+      entity_id     = try(authzero_sso_connection.this[name].entity_id, null)
       domain_records = {
         for domain, record in try(authzero_sso_connection.this[name].domain_records, {}) :
         domain => { type = "TXT", name = record.record_name, value = record.record_value }
       }
     }
   }
-  description = "For each customer the ID of its organization, and what its administrator needs: the address to register at the provider, and the DNS records of its domains."
+  description = "For each customer the ID of its tenant, and what its administrator needs: the address to register at the provider, and the DNS records of its domains."
 }

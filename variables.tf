@@ -1,16 +1,16 @@
-variable "tenant" {
+variable "application" {
   type        = string
-  description = "The name of the tenant. It has to exist already."
+  description = "The name of the application. It has to exist already."
 }
 
-variable "application" {
+variable "client" {
   type = object({
     name          = string
     redirect_uris = list(string)
     jwks          = optional(string)
   })
   default     = null
-  description = "The application that people sign in to. With jwks, its public keys as a JWK Set in JSON, it signs in with a key of its own. Without them it uses PKCE only."
+  description = "The client that people sign in to. With jwks, its public keys as a JWK Set in JSON, it signs in with a key of its own. Without them it uses PKCE only."
 }
 
 variable "api" {
@@ -19,11 +19,11 @@ variable "api" {
     name                   = string
     scopes                 = optional(list(string), [])
     mcp_server             = optional(bool, false)
-    requires_organization  = optional(bool, true)
+    requires_tenant        = optional(bool, true)
     entitlement_namespaces = optional(list(string), [])
   })
   default     = null
-  description = "The API of the product. Its tokens always speak for a customer, unless requires_organization is false. Tokens carry the permissions of the namespaces in entitlement_namespaces."
+  description = "The API of the product. Its tokens always speak for a customer, unless requires_tenant is false. Tokens carry the permissions of the namespaces in entitlement_namespaces."
 }
 
 variable "permissions" {
@@ -56,7 +56,7 @@ variable "security" {
     read_images     = optional(bool)
   })
   default     = null
-  description = "The security settings of the tenant. What is left out stays as it is in the console."
+  description = "The security settings of the application. What is left out stays as it is in the console."
 
   validation {
     condition = alltrue([
@@ -73,7 +73,7 @@ variable "domain" {
     stage = optional(string, "added")
   })
   default     = null
-  description = "An own domain for sign-in, such as auth.example.com. The stage is added, verified after the DNS records exist, or used, which moves the tenant there."
+  description = "An own domain for sign-in, such as auth.example.com. The stage is added, verified after the DNS records exist, or used, which moves the application there."
 
   validation {
     condition     = var.domain == null ? true : contains(["added", "verified", "used"], var.domain.stage)
